@@ -9,6 +9,7 @@
 #include "Sound.h"
 
 #include "Camera.h"
+#include "Keyboard.h"
 
 class Title
 {
@@ -18,15 +19,17 @@ public:
 	Title& operator=(const Title&) = delete;
 	~Title() {};
 	void RunTitle(void);
+	Keyboard* GetKbd(void) const { return pKbd; }
 private:
 	void ComposeFrame(void);
 	void UpdateModel(void);
 	/********************************/
-	/*　ゲーム関数　　	            */
+	/*　タイトル関数　　	            */
 	/********************************/
 private:
 	MainWindow& wnd;
 	Graphics gfx;
+	Keyboard* pKbd;
 	//時間計測用
 	int CountFPS;//FPSカウンタ
 	DWORD dwExecLastTime;
@@ -34,7 +37,7 @@ private:
 	DWORD dwCurrentTime;
 	DWORD dwFrameCount;
 	/********************************/
-	/*　ゲーム変数		            */
+	/*　タイトル変数		            */
 	/********************************/
 	std::unique_ptr<Sprite> pSprite;
 	std::unique_ptr<Sprite::Polygon> pPolygon;

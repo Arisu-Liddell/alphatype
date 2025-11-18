@@ -138,6 +138,8 @@
     <ClCompile Include="Character.cpp" />
     <ClCompile Include="CharacterManager.cpp" />
     <ClCompile Include="EnemyTest.cpp" />
+    <ClCompile Include="Result.cpp" />
+    <ClCompile Include="Title.cpp" />
     <ClCompile Include="WireframeCube.cpp" />
     <ClCompile Include="debug_ostream.cpp" />
     <ClCompile Include="EnvironmentManager.cpp" />
@@ -162,6 +164,9 @@
     <ClInclude Include="Colors.h" />
     <ClInclude Include="EnemyTemplate.h" />
     <ClInclude Include="EnemyTest.h" />
+    <ClInclude Include="Result.h" />
+    <ClInclude Include="SceneChanger.h" />
+    <ClInclude Include="Title.h" />
     <ClInclude Include="WireframeCube.h" />
     <ClInclude Include="debug_ostream.h" />
     <ClInclude Include="EnvironmentManager.h" />

@@ -10,9 +10,7 @@
 
 #include "Camera.h"
 
-#include "ObjectPool.h"
-#include "CharacterManager.h"
-#include "EnvironmentManager.h"
+#include "Keyboard.h"
 
 class Result
 {
@@ -22,6 +20,7 @@ public:
 	Result& operator=(const Result&) = delete;
 	~Result() {};
 	void RunResult(void);
+//	Keyboard* GetKbd(void) const { return pKbd; }
 private:
 	void ComposeFrame(void);
 	void UpdateModel(void);
@@ -31,6 +30,7 @@ private:
 private:
 	MainWindow& wnd;
 	Graphics gfx;
+	Keyboard* pKbd;
 	//時間計測用
 	int CountFPS;//FPSカウンタ
 	DWORD dwExecLastTime;
@@ -47,9 +47,6 @@ private:
 
 	std::unique_ptr<Camera> pCamera;
 
-	std::unique_ptr<ObjectPool> pPool;
-	std::unique_ptr<CharacterManager> pCharacterManager;
-	std::unique_ptr<EnvironmentManager> pEnvironmentManager;
 };
 
 #endif

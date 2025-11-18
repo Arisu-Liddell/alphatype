@@ -69,7 +69,10 @@ void Title::RunTitle()
 
 void Title::UpdateModel()
 {
+	if (GetKbd()->KeyIsPressed(KK_A))
+	{
 
+	};
 }
 
 void Title::ComposeFrame()

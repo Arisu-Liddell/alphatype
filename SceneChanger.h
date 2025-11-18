@@ -1,0 +1,2 @@
+
+void SetScene(SCENE scene);
