@@ -86,3 +86,7 @@ void Title::ComposeFrame()
 	gfx.SetDepthEnable(false);
 }
 
+void Title::Resetfinished()
+{
+	finished = false;
+}

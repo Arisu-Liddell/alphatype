@@ -22,6 +22,7 @@ public:
 	Keyboard* GetKbd(void) const { return pKbd; }
 	bool IsFinished() const { return finished; }
 	bool finished = false;
+	void Resetfinished();
 private:
 	void ComposeFrame(void);
 	void UpdateModel(void);

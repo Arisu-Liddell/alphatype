@@ -86,3 +86,7 @@ void Result::ComposeFrame()
 	gfx.SetDepthEnable(false);
 }
 
+void Result::Resetfinished()
+{
+	finished = false;
+}

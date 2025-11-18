@@ -13,6 +13,10 @@
 #include "CharacterManager.h"
 #include "EnvironmentManager.h"
 
+/// 
+#include "Keyboard.h"
+/// 
+
 class Game
 {
 public:
@@ -21,8 +25,12 @@ public:
 	Game& operator=(const Game&) = delete;
 	~Game() {};
 	void RunGame(void);
+	///
+	Keyboard* GetKbd(void) const { return pKbd; }
 	bool IsFinished() const { return finished; }
 	bool finished = false;
+	void Resetfinished();
+	/// 
 private:
 	void ComposeFrame(void);
 	void UpdateModel(void);
@@ -32,6 +40,7 @@ private:
 private:
 	MainWindow& wnd;
 	Graphics gfx;
+	Keyboard* pKbd;
 	//時間計測用
 	int CountFPS;//FPSカウンタ
 	DWORD dwExecLastTime;

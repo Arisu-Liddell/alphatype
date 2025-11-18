@@ -8,6 +8,7 @@ Game::Game(MainWindow& wnd)
 	:
 	wnd(wnd),
 	gfx(wnd.GetHWND()),
+	pKbd(&wnd.kbd),
 	CountFPS(0)
 {
 	//フレームカウント初期化
@@ -77,6 +78,12 @@ void Game::UpdateModel()
 
 	pCamera->Update(static_cast<Player*>(pPool->GetFirstObjectByTag<Player>(character_Player))->GetPosition());
 
+	/// //////////////////////////////
+	if (GetKbd()->KeyIsTriggered(KK_END))
+	{
+		finished = true;
+	}
+	////////////////////////////////////
 }
 
 void Game::ComposeFrame()
@@ -88,4 +95,9 @@ void Game::ComposeFrame()
 	pCharacterManager->Draw();
 
 	gfx.SetDepthEnable(false);
+}
+
+void Game::Resetfinished()
+{
+	finished = false;
 }

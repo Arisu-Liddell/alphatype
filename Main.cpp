@@ -30,6 +30,7 @@ int APIENTRY wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR IpCmd
             if (theTitle.IsFinished())
             {
                 SetScene(SCENE_GAME);  // ← ここでゲームへ切り替え
+                theTitle.Resetfinished();
             }
             break;
 
@@ -39,6 +40,7 @@ int APIENTRY wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR IpCmd
             if (theGame.IsFinished())
             {
                 SetScene(SCENE_RESULT);  // ← ここでリザルトへ切り替え
+                theGame.Resetfinished();
             }
             break;
 
@@ -48,6 +50,7 @@ int APIENTRY wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR IpCmd
             if (theResult.IsFinished())
             {
                 SetScene(SCENE_TITLE);  // ← ここでタイトルへ切り替え
+                theResult.Resetfinished();
             }
             break;
         }
