@@ -20,6 +20,8 @@ public:
 	~Title() {};
 	void RunTitle(void);
 	Keyboard* GetKbd(void) const { return pKbd; }
+	bool IsFinished() const { return finished; }
+	bool finished = false;
 private:
 	void ComposeFrame(void);
 	void UpdateModel(void);

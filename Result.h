@@ -1,4 +1,5 @@
 #pragma once
+#pragma once
 #ifndef RESULT_H
 #define RESULT_H
 
@@ -9,7 +10,6 @@
 #include "Sound.h"
 
 #include "Camera.h"
-
 #include "Keyboard.h"
 
 class Result
@@ -20,12 +20,14 @@ public:
 	Result& operator=(const Result&) = delete;
 	~Result() {};
 	void RunResult(void);
-//	Keyboard* GetKbd(void) const { return pKbd; }
+	Keyboard* GetKbd(void) const { return pKbd; }
+	bool IsFinished() const { return finished; }
+	bool finished = false;
 private:
 	void ComposeFrame(void);
 	void UpdateModel(void);
 	/********************************/
-	/*　ゲーム関数　　	            */
+	/*　タイトル関数　　	            */
 	/********************************/
 private:
 	MainWindow& wnd;
@@ -38,7 +40,7 @@ private:
 	DWORD dwCurrentTime;
 	DWORD dwFrameCount;
 	/********************************/
-	/*　ゲーム変数		            */
+	/*　タイトル変数		            */
 	/********************************/
 	std::unique_ptr<Sprite> pSprite;
 	std::unique_ptr<Sprite::Polygon> pPolygon;

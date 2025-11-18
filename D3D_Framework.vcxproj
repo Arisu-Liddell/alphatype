@@ -165,7 +165,7 @@
     <ClInclude Include="EnemyTemplate.h" />
     <ClInclude Include="EnemyTest.h" />
     <ClInclude Include="Result.h" />
-    <ClInclude Include="SceneChanger.h" />
+    <ClInclude Include="SceneManager.h" />
     <ClInclude Include="Title.h" />
     <ClInclude Include="WireframeCube.h" />
     <ClInclude Include="debug_ostream.h" />

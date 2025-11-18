@@ -100,10 +100,10 @@
       <Filter>Source Files\Object\Character</Filter>
     </ClCompile>
     <ClCompile Include="Result.cpp">
-      <Filter>Source Files\Framework</Filter>
+      <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Title.cpp">
-      <Filter>Source Files\Framework</Filter>
+      <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -188,14 +188,14 @@
     <ClInclude Include="EnemyTest.h">
       <Filter>Header Files\Object\Character</Filter>
     </ClInclude>
-    <ClInclude Include="Result.h">
-      <Filter>Header Files\Framework</Filter>
-    </ClInclude>
     <ClInclude Include="Title.h">
-      <Filter>Header Files\Framework</Filter>
+      <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="SceneChanger.h">
-      <Filter>Header Files\Framework</Filter>
+    <ClInclude Include="Result.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneManager.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

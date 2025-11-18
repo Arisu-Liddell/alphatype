@@ -1,2 +1,0 @@
-
-void SetScene(SCENE scene);

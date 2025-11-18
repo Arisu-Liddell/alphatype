@@ -8,6 +8,7 @@ Result::Result(MainWindow& wnd)
 	:
 	wnd(wnd),
 	gfx(wnd.GetHWND()),
+	pKbd(&wnd.kbd),
 	CountFPS(0)
 {
 	//フレームカウント初期化
@@ -24,6 +25,7 @@ Result::Result(MainWindow& wnd)
 	pPolygon = std::make_unique<Sprite::Polygon>(pSprite.get());
 	pModel = std::make_unique<Model>(&gfx, pCamera.get());
 	pSound = std::make_unique<Sound>(wnd.GetHWND());
+
 }
 
 void Result::RunResult()
@@ -45,7 +47,7 @@ void Result::RunResult()
 
 #ifdef _DEBUG
 		// デバッグ版の時だけFP8を表示する
-		wnd.SetDebugTitle(CountFPS);
+		wnd.SetDebugTitle(CountFPS);//間違えて改名している可能性あり
 #endif
 
 		/********************************/
@@ -68,6 +70,12 @@ void Result::RunResult()
 
 void Result::UpdateModel()
 {
+
+	if (GetKbd()->KeyIsTriggered(KK_END))
+	{
+		finished = true;
+	}
+
 }
 
 void Result::ComposeFrame()
@@ -77,3 +85,4 @@ void Result::ComposeFrame()
 
 	gfx.SetDepthEnable(false);
 }
+

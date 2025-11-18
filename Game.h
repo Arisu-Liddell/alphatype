@@ -21,6 +21,8 @@ public:
 	Game& operator=(const Game&) = delete;
 	~Game() {};
 	void RunGame(void);
+	bool IsFinished() const { return finished; }
+	bool finished = false;
 private:
 	void ComposeFrame(void);
 	void UpdateModel(void);

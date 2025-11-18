@@ -8,6 +8,7 @@ Title::Title(MainWindow& wnd)
 	:
 	wnd(wnd),
 	gfx(wnd.GetHWND()),
+	pKbd(&wnd.kbd),
 	CountFPS(0)
 {
 	//フレームカウント初期化
@@ -69,10 +70,12 @@ void Title::RunTitle()
 
 void Title::UpdateModel()
 {
-	if (GetKbd()->KeyIsPressed(KK_A))
-	{
 
-	};
+	if (GetKbd()->KeyIsTriggered(KK_END))
+	{
+		finished = true;
+	}
+
 }
 
 void Title::ComposeFrame()
@@ -82,3 +85,4 @@ void Title::ComposeFrame()
 
 	gfx.SetDepthEnable(false);
 }
+

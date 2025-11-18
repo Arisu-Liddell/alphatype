@@ -76,6 +76,7 @@ void Game::UpdateModel()
 	pEnvironmentManager->Update();
 
 	pCamera->Update(static_cast<Player*>(pPool->GetFirstObjectByTag<Player>(character_Player))->GetPosition());
+
 }
 
 void Game::ComposeFrame()
