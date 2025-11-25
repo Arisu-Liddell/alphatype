@@ -33,6 +33,9 @@ public:
 	void Shader_SetMatrix(const DirectX::XMMATRIX& matrix);
 	void Shader_Begin(void);
 	void SetDepthEnable(bool DepthEnable);
+	void DrawString(const wchar_t* text, float x, float y);  // 矩形プレースホルダ版
+	void DrawPlaceholderRect(float x, float y, float w, float h);
+
 
 
 	void EnableAlphaBlending()
@@ -59,7 +62,10 @@ private:
 	Microsoft::WRL::ComPtr<ID3D11PixelShader>			pPixelShader;
 	Microsoft::WRL::ComPtr<ID3D11SamplerState>			pSamplerState;
 
+
 	Microsoft::WRL::ComPtr<ID3D11ShaderResourceView>	pSysBufferTextureView;
+	Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> pWhiteTexture;
+
 public:
 	static constexpr int ScreenWidth = SCREEN_WIDTH;	//ウインドウの幅
 	static constexpr int ScreenHeight = SCREEN_HEIGHT;	//ウインドウの高さ

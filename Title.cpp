@@ -84,6 +84,9 @@ void Title::ComposeFrame()
 	pCamera->Draw();
 
 	gfx.SetDepthEnable(false);
+
+	// 画面左上付近にプレースホルダ矩形を表示
+	gfx.DrawString(L"TITLE PLACEHOLDER", 50.0f, 50.0f);
 }
 
 void Title::Resetfinished()

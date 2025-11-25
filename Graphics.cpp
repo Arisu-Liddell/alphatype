@@ -1,10 +1,10 @@
-#include "Graphics.h"
+ï»¿#include "Graphics.h"
 #pragma comment (lib,"d3d11.lib")
 
 Graphics::Graphics(HWND hWnd)
 {
 	/////////////////////////////////////////////////////////////
-	//ƒfƒoƒCƒXAƒXƒƒbƒvƒ`ƒFƒCƒ“AƒRƒ“ƒeƒLƒXƒg¶¬
+	//ãƒ‡ãƒã‚¤ã‚¹ã€ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³ã€ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆç”Ÿæˆ
 	DXGI_SWAP_CHAIN_DESC swapChain = {};
 	swapChain.BufferCount = 1;
 	swapChain.BufferDesc.Width = ScreenWidth;
@@ -20,7 +20,7 @@ Graphics::Graphics(HWND hWnd)
 
 	D3D_FEATURE_LEVEL feature_level = D3D_FEATURE_LEVEL_11_0;
 
-	// ƒfƒoƒCƒX‚Æƒtƒƒ“ƒg/ƒoƒbƒNƒoƒbƒtƒ@‚ğì¬‚·‚é
+	// ãƒ‡ãƒã‚¤ã‚¹ã¨ãƒ•ãƒ­ãƒ³ãƒˆ/ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡ã‚’ä½œæˆã™ã‚‹
 	HRESULT hr = D3D11CreateDeviceAndSwapChain(NULL,
 		D3D_DRIVER_TYPE_HARDWARE,
 		NULL,
@@ -36,17 +36,17 @@ Graphics::Graphics(HWND hWnd)
 
 	if (FAILED(hr))
 	{
-		//ƒƒbƒZ[ƒWƒ{ƒbƒNƒX‚È‚Ç‚É‚æ‚éƒGƒ‰[•\¦
+		//ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒœãƒƒã‚¯ã‚¹ãªã©ã«ã‚ˆã‚‹ã‚¨ãƒ©ãƒ¼è¡¨ç¤º
 		return;
 	}
 
-	//ƒŒƒ“ƒ_[ƒ^[ƒQƒbƒgƒrƒ…[¶¬
+	//ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆãƒ“ãƒ¥ãƒ¼ç”Ÿæˆ
 	ID3D11Texture2D* pBackBuffer = NULL;
 	pSwapChain->GetBuffer(0, __uuidof(ID3D11Texture2D), (LPVOID*)&pBackBuffer);
 	pDevice->CreateRenderTargetView(pBackBuffer, NULL, pRenderTargetView.GetAddressOf());
 	pBackBuffer->Release();
 
-	//ƒfƒvƒXƒXƒeƒ“ƒVƒ‹—pƒeƒNƒXƒ`ƒƒì¬
+	//ãƒ‡ãƒ—ã‚¹ã‚¹ãƒ†ãƒ³ã‚·ãƒ«ç”¨ãƒ†ã‚¯ã‚¹ãƒãƒ£ä½œæˆ
 	D3D11_TEXTURE2D_DESC texDesc;
 	texDesc.Width = swapChain.BufferDesc.Width;
 	texDesc.Height = swapChain.BufferDesc.Height;
@@ -61,17 +61,17 @@ Graphics::Graphics(HWND hWnd)
 	texDesc.MiscFlags = 0;
 	pDevice->CreateTexture2D(&texDesc, NULL, pDepthStencilTexture.GetAddressOf());
 
-	//ƒfƒvƒXƒXƒeƒ“ƒVƒ‹ƒ^[ƒQƒbƒgì¬
+	//ãƒ‡ãƒ—ã‚¹ã‚¹ãƒ†ãƒ³ã‚·ãƒ«ã‚¿ãƒ¼ã‚²ãƒƒãƒˆä½œæˆ
 	D3D11_DEPTH_STENCIL_VIEW_DESC dsvd = {};
 	dsvd.Format = texDesc.Format;
 	dsvd.ViewDimension = D3D11_DSV_DIMENSION_TEXTURE2D;
 	dsvd.Flags = 0;
 	pDevice->CreateDepthStencilView(pDepthStencilTexture.Get(), &dsvd, pDepthStencilView.GetAddressOf());
 
-	//ƒfƒoƒCƒXƒRƒ“ƒeƒLƒXƒgƒŒƒ“ƒ_[ƒ^[ƒQƒbƒgƒrƒ…[‚ÆƒfƒuƒXƒXƒeƒ“ƒVƒ‹ƒrƒ…[‚ğİ’è
+	//ãƒ‡ãƒã‚¤ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆãƒ“ãƒ¥ãƒ¼ã¨ãƒ‡ãƒ–ã‚¹ã‚¹ãƒ†ãƒ³ã‚·ãƒ«ãƒ“ãƒ¥ãƒ¼ã‚’è¨­å®š
 	pDeviceContext->OMSetRenderTargets(1, pRenderTargetView.GetAddressOf(), pDepthStencilView.Get());
 
-	//ƒrƒ…[ƒ{[ƒh‚ğİ’è
+	//ãƒ“ãƒ¥ãƒ¼ãƒœãƒ¼ãƒ‰ã‚’è¨­å®š
 	D3D11_VIEWPORT viewPort;
 	viewPort.Width = float(ScreenWidth);
 	viewPort.Height = float(ScreenHeight);
@@ -81,7 +81,7 @@ Graphics::Graphics(HWND hWnd)
 	viewPort.TopLeftY = 0;
 	pDeviceContext->RSSetViewports(1, &viewPort);
 
-	//ƒ‰ƒXƒ^ƒ‰ƒCƒYƒXƒe[ƒg‚Ìì¬
+	//ãƒ©ã‚¹ã‚¿ãƒ©ã‚¤ã‚ºã‚¹ãƒ†ãƒ¼ãƒˆã®ä½œæˆ
 	D3D11_RASTERIZER_DESC rasterDesc = {};
 	rasterDesc.FillMode = D3D11_FILL_SOLID;
 	rasterDesc.CullMode = D3D11_CULL_BACK;
@@ -89,10 +89,10 @@ Graphics::Graphics(HWND hWnd)
 	rasterDesc.MultisampleEnable = FALSE;
 	pDevice->CreateRasterizerState(&rasterDesc, pRasterizerState.GetAddressOf());
 
-	//ƒfƒoƒCƒXƒRƒ“ƒeƒLƒXƒg‚Éƒ‰ƒXƒ^ƒ‰ƒCƒU[ƒXƒe[ƒg‚ğİ’è
+	//ãƒ‡ãƒã‚¤ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆã«ãƒ©ã‚¹ã‚¿ãƒ©ã‚¤ã‚¶ãƒ¼ã‚¹ãƒ†ãƒ¼ãƒˆã‚’è¨­å®š
 	pDeviceContext->RSSetState(pRasterizerState.Get());
 
-	//ƒuƒŒƒ“ƒhƒXƒe[ƒgİ’è
+	//ãƒ–ãƒ¬ãƒ³ãƒ‰ã‚¹ãƒ†ãƒ¼ãƒˆè¨­å®š
 	D3D11_BLEND_DESC blendDesc = {};
 	blendDesc.AlphaToCoverageEnable = FALSE;
 	blendDesc.IndependentBlendEnable = FALSE;
@@ -109,7 +109,7 @@ Graphics::Graphics(HWND hWnd)
 
 	pDeviceContext->OMSetBlendState(pBlendState.Get(), blend_factor, 0xffffffff);
 
-	//[“xƒXƒeƒ“ƒVƒ‹ƒXƒe[ƒgİ’è
+	//æ·±åº¦ã‚¹ãƒ†ãƒ³ã‚·ãƒ«ã‚¹ãƒ†ãƒ¼ãƒˆè¨­å®š
 	D3D11_DEPTH_STENCIL_DESC depthStencilDesc = {};
 	depthStencilDesc.DepthEnable = FALSE;
 	depthStencilDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ALL;
@@ -122,7 +122,7 @@ Graphics::Graphics(HWND hWnd)
 
 	pDeviceContext->OMSetDepthStencilState(pDepthStencilStateDepthDisable.Get(), NULL);
 
-	//ƒVƒF[ƒ_[ƒŠƒ\[ƒXƒrƒ…[‚Ìì¬
+	//ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ãƒªã‚½ãƒ¼ã‚¹ãƒ“ãƒ¥ãƒ¼ã®ä½œæˆ
 	D3D11_SHADER_RESOURCE_VIEW_DESC srvDesc = {};
 	srvDesc.Format = texDesc.Format;
 	srvDesc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D;
@@ -132,60 +132,90 @@ Graphics::Graphics(HWND hWnd)
 		&srvDesc,
 		pSysBufferTextureView.GetAddressOf()
 	);
+	// ----------------------------
+// 1x1 ç™½ãƒ†ã‚¯ã‚¹ãƒãƒ£ä½œæˆï¼ˆDrawStringãƒ—ãƒ¬ãƒ¼ã‚¹ãƒ›ãƒ«ãƒ€ç”¨ï¼‰
+// ----------------------------
+	UINT whitePixel = 0xFFFFFFFF; // ARGB = (255,255,255,255)
+
+	D3D11_TEXTURE2D_DESC texDescWhite = {};
+	texDescWhite.Width = 1;
+	texDescWhite.Height = 1;
+	texDescWhite.MipLevels = 1;
+	texDescWhite.ArraySize = 1;
+	texDescWhite.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+	texDescWhite.SampleDesc.Count = 1;
+	texDescWhite.SampleDesc.Quality = 0;
+	texDescWhite.Usage = D3D11_USAGE_IMMUTABLE;
+	texDescWhite.BindFlags = D3D11_BIND_SHADER_RESOURCE;
+	texDescWhite.CPUAccessFlags = 0;
+	texDescWhite.MiscFlags = 0;
+
+	D3D11_SUBRESOURCE_DATA whiteData = {};
+	whiteData.pSysMem = &whitePixel;
+	whiteData.SysMemPitch = sizeof(UINT);
+
+	Microsoft::WRL::ComPtr<ID3D11Texture2D> whiteTex;
+	pDevice->CreateTexture2D(&texDescWhite, &whiteData, whiteTex.GetAddressOf());
+
+	pDevice->CreateShaderResourceView(
+		whiteTex.Get(),
+		nullptr,
+		pWhiteTexture.GetAddressOf()
+	);
 
 	//////////////////////////////////////////
-	// ƒVƒF[ƒ_[‚Ìì¬
-	if (!pDevice || !pDeviceContext) hal::dout << "Shader_Initialize() : —^‚¦‚ç‚ê‚½ƒfƒoƒCƒX‚©ƒRƒ“ƒeƒLƒXƒg‚ª•s³‚Å‚·" << std::endl;
+	// ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®ä½œæˆ
+	if (!pDevice || !pDeviceContext) hal::dout << "Shader_Initialize() : ä¸ãˆã‚‰ã‚ŒãŸãƒ‡ãƒã‚¤ã‚¹ã‹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆãŒä¸æ­£ã§ã™" << std::endl;
 
-	// –‘OƒRƒ“ƒpƒCƒ‹Ï‚İ’¸“_ƒVƒF[ƒ_[‚Ì“Ç‚İ‚İ
+	// äº‹å‰ã‚³ãƒ³ãƒ‘ã‚¤ãƒ«æ¸ˆã¿é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®èª­ã¿è¾¼ã¿
 	std::ifstream ifs_vs("shaderVertex2D.cso", std::ios::binary);
 
-	if (!ifs_vs) MessageBox(nullptr, L"’¸“_ƒVƒF[ƒ_[‚Ì“Ç‚İ‚İ‚É¸”s‚µ‚Ü‚µ‚½\n\shaderVertex2D.cso", L"ƒGƒ‰[", MB_OK);
+	if (!ifs_vs) MessageBox(nullptr, L"é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®èª­ã¿è¾¼ã¿ã«å¤±æ•—ã—ã¾ã—ãŸ\n\shaderVertex2D.cso", L"ã‚¨ãƒ©ãƒ¼", MB_OK);
 
-	// ƒtƒ@ƒCƒ‹ƒTƒCƒY‚ğæ“¾
-	ifs_vs.seekg(0, std::ios::end); // ƒtƒ@ƒCƒ‹ƒ|ƒCƒ“ƒ^‚ğ––”ö‚ÉˆÚ“®
-	std::streamsize filesize = ifs_vs.tellg(); // ƒtƒ@ƒCƒ‹ƒ|ƒCƒ“ƒ^‚ÌˆÊ’u‚ğæ“¾i‚Â‚Ü‚èƒtƒ@ƒCƒ‹ƒTƒCƒYj
-	ifs_vs.seekg(0, std::ios::beg); // ƒtƒ@ƒCƒ‹ƒ|ƒCƒ“ƒ^‚ğæ“ª‚É–ß‚·
+	// ãƒ•ã‚¡ã‚¤ãƒ«ã‚µã‚¤ã‚ºã‚’å–å¾—
+	ifs_vs.seekg(0, std::ios::end); // ãƒ•ã‚¡ã‚¤ãƒ«ãƒã‚¤ãƒ³ã‚¿ã‚’æœ«å°¾ã«ç§»å‹•
+	std::streamsize filesize = ifs_vs.tellg(); // ãƒ•ã‚¡ã‚¤ãƒ«ãƒã‚¤ãƒ³ã‚¿ã®ä½ç½®ã‚’å–å¾—ï¼ˆã¤ã¾ã‚Šãƒ•ã‚¡ã‚¤ãƒ«ã‚µã‚¤ã‚ºï¼‰
+	ifs_vs.seekg(0, std::ios::beg); // ãƒ•ã‚¡ã‚¤ãƒ«ãƒã‚¤ãƒ³ã‚¿ã‚’å…ˆé ­ã«æˆ»ã™
 
-	// ƒoƒCƒiƒŠƒf[ƒ^‚ğŠi”[‚·‚é‚½‚ß‚Ìƒoƒbƒtƒ@‚ğŠm•Û
+	// ãƒã‚¤ãƒŠãƒªãƒ‡ãƒ¼ã‚¿ã‚’æ ¼ç´ã™ã‚‹ãŸã‚ã®ãƒãƒƒãƒ•ã‚¡ã‚’ç¢ºä¿
 	unsigned char* vsbinary_pointer = new unsigned char[filesize];
 
-	ifs_vs.read((char*)vsbinary_pointer, filesize); // ƒoƒCƒiƒŠƒf[ƒ^‚ğ“Ç‚İ‚Ş
-	ifs_vs.close(); // ƒtƒ@ƒCƒ‹‚ğ•Â‚¶‚é
+	ifs_vs.read((char*)vsbinary_pointer, filesize); // ãƒã‚¤ãƒŠãƒªãƒ‡ãƒ¼ã‚¿ã‚’èª­ã¿è¾¼ã‚€
+	ifs_vs.close(); // ãƒ•ã‚¡ã‚¤ãƒ«ã‚’é–‰ã˜ã‚‹
 
-	// ’¸“_ƒVƒF[ƒ_[‚Ìì¬
+	// é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®ä½œæˆ
 	hr = pDevice->CreateVertexShader(vsbinary_pointer, filesize, nullptr, pVertexShader.GetAddressOf());
 
 	if (FAILED(hr)) {
-		hal::dout << "Shader_Initialize() : ’¸“_ƒVƒF[ƒ_[‚Ìì¬‚É¸”s‚µ‚Ü‚µ‚½" << std::endl;
-		delete[] vsbinary_pointer; // ƒƒ‚ƒŠƒŠ[ƒN‚µ‚È‚¢‚æ‚¤‚ÉƒoƒCƒiƒŠƒf[ƒ^‚Ìƒoƒbƒtƒ@‚ğ‰ğ•ú
+		hal::dout << "Shader_Initialize() : é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®ä½œæˆã«å¤±æ•—ã—ã¾ã—ãŸ" << std::endl;
+		delete[] vsbinary_pointer; // ãƒ¡ãƒ¢ãƒªãƒªãƒ¼ã‚¯ã—ãªã„ã‚ˆã†ã«ãƒã‚¤ãƒŠãƒªãƒ‡ãƒ¼ã‚¿ã®ãƒãƒƒãƒ•ã‚¡ã‚’è§£æ”¾
 	}
 
-	// ’¸“_ƒŒƒCƒAƒEƒg‚Ì’è‹`
+	// é ‚ç‚¹ãƒ¬ã‚¤ã‚¢ã‚¦ãƒˆã®å®šç¾©
 	D3D11_INPUT_ELEMENT_DESC layout[] = {
 		{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA, 0 },
 		{ "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT,	  0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA, 0}
 	};
 
-	UINT num_elements = ARRAYSIZE(layout); // ”z—ñ‚Ì—v‘f”‚ğæ“¾
+	UINT num_elements = ARRAYSIZE(layout); // é…åˆ—ã®è¦ç´ æ•°ã‚’å–å¾—
 
-	// ’¸“_ƒŒƒCƒAƒEƒg‚Ìì¬
+	// é ‚ç‚¹ãƒ¬ã‚¤ã‚¢ã‚¦ãƒˆã®ä½œæˆ
 	hr = pDevice->CreateInputLayout(layout, num_elements, vsbinary_pointer, filesize, pInputLayout.GetAddressOf());
 
-	delete[] vsbinary_pointer; // ƒoƒCƒiƒŠƒf[ƒ^‚Ìƒoƒbƒtƒ@‚ğ‰ğ•ú
+	delete[] vsbinary_pointer; // ãƒã‚¤ãƒŠãƒªãƒ‡ãƒ¼ã‚¿ã®ãƒãƒƒãƒ•ã‚¡ã‚’è§£æ”¾
 
-	if (FAILED(hr)) hal::dout << "Shader_Initialize() : ’¸“_ƒŒƒCƒAƒEƒg‚Ìì¬‚É¸”s‚µ‚Ü‚µ‚½" << std::endl;
+	if (FAILED(hr)) hal::dout << "Shader_Initialize() : é ‚ç‚¹ãƒ¬ã‚¤ã‚¢ã‚¦ãƒˆã®ä½œæˆã«å¤±æ•—ã—ã¾ã—ãŸ" << std::endl;
 
-	// ’¸“_ƒVƒF[ƒ_[—p’è”ƒoƒbƒtƒ@‚Ìì¬
+	// é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ç”¨å®šæ•°ãƒãƒƒãƒ•ã‚¡ã®ä½œæˆ
 	D3D11_BUFFER_DESC buffer_desc{};
-	buffer_desc.ByteWidth = sizeof(XMMATRIX); // ƒoƒbƒtƒ@‚ÌƒTƒCƒY
-	buffer_desc.BindFlags = D3D11_BIND_CONSTANT_BUFFER; // ƒoƒCƒ“ƒhƒtƒ‰ƒO
+	buffer_desc.ByteWidth = sizeof(XMMATRIX); // ãƒãƒƒãƒ•ã‚¡ã®ã‚µã‚¤ã‚º
+	buffer_desc.BindFlags = D3D11_BIND_CONSTANT_BUFFER; // ãƒã‚¤ãƒ³ãƒ‰ãƒ•ãƒ©ã‚°
 
 	pDevice->CreateBuffer(&buffer_desc, nullptr, pVertexBuffer.GetAddressOf());
 
-	// –‘OƒRƒ“ƒpƒCƒ‹Ï‚İƒsƒNƒZƒ‹ƒVƒF[ƒ_[‚Ì“Ç‚İ‚İ
+	// äº‹å‰ã‚³ãƒ³ãƒ‘ã‚¤ãƒ«æ¸ˆã¿ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®èª­ã¿è¾¼ã¿
 	std::ifstream ifs_ps("shaderPixel2D.cso", std::ios::binary);
-	if (!ifs_ps) MessageBox(nullptr, L"ƒsƒNƒZƒ‹ƒVƒF[ƒ_[‚Ì“Ç‚İ‚İ‚É¸”s‚µ‚Ü‚µ‚½\n\shaderPixel2D.cso", L"ƒGƒ‰[", MB_OK);
+	if (!ifs_ps) MessageBox(nullptr, L"ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®èª­ã¿è¾¼ã¿ã«å¤±æ•—ã—ã¾ã—ãŸ\n\shaderPixel2D.cso", L"ã‚¨ãƒ©ãƒ¼", MB_OK);
 
 	ifs_ps.seekg(0, std::ios::end);
 	filesize = ifs_ps.tellg();
@@ -195,14 +225,14 @@ Graphics::Graphics(HWND hWnd)
 	ifs_ps.read((char*)psbinary_pointer, filesize);
 	ifs_ps.close();
 
-	// ƒsƒNƒZƒ‹ƒVƒF[ƒ_[‚Ìì¬
+	// ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®ä½œæˆ
 	hr = pDevice->CreatePixelShader(psbinary_pointer, filesize, nullptr, pPixelShader.GetAddressOf());
 
-	delete[] psbinary_pointer; // ƒoƒCƒiƒŠƒf[ƒ^‚Ìƒoƒbƒtƒ@‚ğ‰ğ•ú
+	delete[] psbinary_pointer; // ãƒã‚¤ãƒŠãƒªãƒ‡ãƒ¼ã‚¿ã®ãƒãƒƒãƒ•ã‚¡ã‚’è§£æ”¾
 
-	if (FAILED(hr)) hal::dout << "Shader_Initialize() : ƒsƒNƒZƒ‹ƒVƒF[ƒ_[‚Ìì¬‚É¸”s‚µ‚Ü‚µ‚½" << std::endl;
+	if (FAILED(hr)) hal::dout << "Shader_Initialize() : ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®ä½œæˆã«å¤±æ•—ã—ã¾ã—ãŸ" << std::endl;
 
-	//ƒTƒ“ƒvƒ‰[ƒXƒe[ƒgİ’è
+	//ã‚µãƒ³ãƒ—ãƒ©ãƒ¼ã‚¹ãƒ†ãƒ¼ãƒˆè¨­å®š
 	D3D11_SAMPLER_DESC samplerDesc = {};
 	samplerDesc.Filter = D3D11_FILTER_COMPARISON_MIN_MAG_MIP_LINEAR;
 	samplerDesc.AddressU = D3D11_TEXTURE_ADDRESS_WRAP;
@@ -231,23 +261,23 @@ ID3D11DeviceContext* Graphics::GetDeviceContext(void)
 }
 
 //==================================================
-//ƒoƒbƒNƒoƒbƒtƒ@ƒNƒŠƒA
+//ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡ã‚¯ãƒªã‚¢
 //==================================================
 void Graphics::Clear(void)
 {
 	if (!pRenderTargetView) return;
-	//ƒoƒbƒNƒoƒbƒtƒ@ƒNƒŠƒA
+	//ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡ã‚¯ãƒªã‚¢
 	float clear_color[4] = { 0.0f,0.0f,0.0f,1.0f };
 	pDeviceContext->ClearRenderTargetView(pRenderTargetView.Get(), clear_color);
 	pDeviceContext->ClearDepthStencilView(pDepthStencilView.Get(), D3D11_CLEAR_DEPTH, 1.0f, 0);
 }
 
 //==================================================
-//ƒvƒŒƒ[ƒ“ƒg
+//ãƒ—ãƒ¬ã‚¼ãƒ³ãƒˆ
 //==================================================
 void Graphics::Present(void)
 {
-	//ƒoƒbƒNƒoƒbƒtƒ@‚Æƒtƒƒ“ƒgƒoƒbƒtƒ@‚ÌŒğŠ·
+	//ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡ã¨ãƒ•ãƒ­ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡ã®äº¤æ›
 	if (pSwapChain != nullptr) {
 		pSwapChain->Present(0, 0);
 	}
@@ -255,26 +285,26 @@ void Graphics::Present(void)
 
 void Graphics::Shader_SetMatrix(const DirectX::XMMATRIX& matrix)
 {
-	// ’è”ƒoƒbƒtƒ@Ši”[—ps—ñ‚Ì\‘¢‘Ì‚ğ’è‹`
+	// å®šæ•°ãƒãƒƒãƒ•ã‚¡æ ¼ç´ç”¨è¡Œåˆ—ã®æ§‹é€ ä½“ã‚’å®šç¾©
 	XMFLOAT4X4 transpose;
 
-	// s—ñ‚ğ“]’u‚µ‚Ä’è”ƒoƒbƒtƒ@Ši”[—ps—ñ‚É•ÏŠ·
+	// è¡Œåˆ—ã‚’è»¢ç½®ã—ã¦å®šæ•°ãƒãƒƒãƒ•ã‚¡æ ¼ç´ç”¨è¡Œåˆ—ã«å¤‰æ›
 	XMStoreFloat4x4(&transpose, XMMatrixTranspose(matrix));
 
-	// ’è”ƒoƒbƒtƒ@‚És—ñ‚ğƒZƒbƒg
+	// å®šæ•°ãƒãƒƒãƒ•ã‚¡ã«è¡Œåˆ—ã‚’ã‚»ãƒƒãƒˆ
 	pDeviceContext->UpdateSubresource(pVertexBuffer.Get(), 0, nullptr, &transpose, 0, 0);
 }
 
 void Graphics::Shader_Begin()
 {
-	// ’¸“_ƒVƒF[ƒ_[‚ÆƒsƒNƒZƒ‹ƒVƒF[ƒ_[‚ğ•`‰æƒpƒCƒvƒ‰ƒCƒ“‚Éİ’è
+	// é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã¨ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã‚’æç”»ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã«è¨­å®š
 	pDeviceContext->VSSetShader(pVertexShader.Get(), nullptr, 0);
 	pDeviceContext->PSSetShader(pPixelShader.Get(), nullptr, 0);
 
-	// ’¸“_ƒŒƒCƒAƒEƒg‚ğ•`‰æƒpƒCƒvƒ‰ƒCƒ“‚Éİ’è
+	// é ‚ç‚¹ãƒ¬ã‚¤ã‚¢ã‚¦ãƒˆã‚’æç”»ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã«è¨­å®š
 	pDeviceContext->IASetInputLayout(pInputLayout.Get());
 
-	// ’è”ƒoƒbƒtƒ@‚ğ•`‰æƒpƒCƒvƒ‰ƒCƒ“‚Éİ’è
+	// å®šæ•°ãƒãƒƒãƒ•ã‚¡ã‚’æç”»ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã«è¨­å®š
 	pDeviceContext->VSSetConstantBuffers(0, 1, pVertexBuffer.GetAddressOf());
 }
 
@@ -284,4 +314,115 @@ void Graphics::SetDepthEnable(bool DepthEnable)
 		pDeviceContext->OMSetDepthStencilState(pDepthStencilStateDepthEnable.Get(), NULL);
 	else
 		pDeviceContext->OMSetDepthStencilState(pDepthStencilStateDepthDisable.Get(), NULL);
+}
+
+void Graphics::DrawPlaceholderRect(float x, float y, float w, float h)
+{
+	if (!pWhiteTexture) return;
+
+	struct V
+	{
+		XMFLOAT3 pos;
+		XMFLOAT2 uv;
+	};
+
+	V verts[6] =
+	{
+		{ { x,     y,     0.0f }, { 0.0f, 0.0f } },
+		{ { x + w,   y,     0.0f }, { 1.0f, 0.0f } },
+		{ { x,     y + h,   0.0f }, { 0.0f, 1.0f } },
+
+		{ { x + w,   y,     0.0f }, { 1.0f, 0.0f } },
+		{ { x + w,   y + h,   0.0f }, { 1.0f, 1.0f } },
+		{ { x,     y + h,   0.0f }, { 0.0f, 1.0f } },
+	};
+
+	// é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ä½œæˆ
+	D3D11_BUFFER_DESC bd = {};
+	bd.Usage = D3D11_USAGE_DYNAMIC;
+	bd.ByteWidth = sizeof(verts);
+	bd.BindFlags = D3D11_BIND_VERTEX_BUFFER;
+	bd.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+
+	D3D11_SUBRESOURCE_DATA init = {};
+	init.pSysMem = verts;
+
+	Microsoft::WRL::ComPtr<ID3D11Buffer> vb;
+	pDevice->CreateBuffer(&bd, &init, vb.GetAddressOf());
+
+	UINT stride = sizeof(V);
+	UINT offset = 0;
+	pDeviceContext->IASetVertexBuffers(0, 1, vb.GetAddressOf(), &stride, &offset);
+	pDeviceContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+
+	// ãƒ†ã‚¯ã‚¹ãƒãƒ£æŒ‡å®š
+	pDeviceContext->PSSetShaderResources(0, 1, pWhiteTexture.GetAddressOf());
+
+	// æ—¢å­˜ 2D ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®åˆ©ç”¨
+	Shader_Begin();
+
+	pDeviceContext->Draw(6, 0);
+}
+void Graphics::DrawString(const wchar_t* text, float x, float y)
+{
+	// æ–‡å­—ã¯ä½¿ã‚ãšã€çŸ©å½¢ã ã‘æããƒ—ãƒ¬ãƒ¼ã‚¹ãƒ›ãƒ«ãƒ€
+
+	if (!pWhiteTexture) return;
+
+	// ã“ã“ã§ã¯å›ºå®šã‚µã‚¤ã‚ºã®çŸ©å½¢ï¼ˆ300x50ï¼‰ã‚’æç”»
+	const float rectWidth = 300.0f;
+	const float rectHeight = 50.0f;
+
+	// ç”»é¢åº§æ¨™(ãƒ”ã‚¯ã‚»ãƒ«) â†’ NDC(-1ã€œ+1) ã«å¤‰æ›
+	const float left = 2.0f * x / ScreenWidth - 1.0f;
+	const float right = 2.0f * (x + rectWidth) / ScreenWidth - 1.0f;
+	const float top = 1.0f - 2.0f * y / ScreenHeight;
+	const float bottom = 1.0f - 2.0f * (y + rectHeight) / ScreenHeight;
+
+	Vertex verts[6] =
+	{
+		// å·¦ä¸Šä¸‰è§’å½¢
+		{ XMFLOAT3(left,  top,    0.0f), XMFLOAT2(0.0f, 0.0f) },
+		{ XMFLOAT3(right, top,    0.0f), XMFLOAT2(1.0f, 0.0f) },
+		{ XMFLOAT3(left,  bottom, 0.0f), XMFLOAT2(0.0f, 1.0f) },
+
+		// å³ä¸‹ä¸‰è§’å½¢
+		{ XMFLOAT3(right, top,    0.0f), XMFLOAT2(1.0f, 0.0f) },
+		{ XMFLOAT3(right, bottom, 0.0f), XMFLOAT2(1.0f, 1.0f) },
+		{ XMFLOAT3(left,  bottom, 0.0f), XMFLOAT2(0.0f, 1.0f) },
+	};
+
+	// è¡Œåˆ—ã¯ã¨ã‚Šã‚ãˆãšå˜ä½è¡Œåˆ—ã«ã—ã¦ã€ã‚¯ãƒªãƒƒãƒ—ç©ºé–“ãã®ã¾ã¾ã«ã™ã‚‹
+	Shader_SetMatrix(XMMatrixIdentity());
+
+	// é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ä½œæˆ
+	D3D11_BUFFER_DESC bd = {};
+	bd.Usage = D3D11_USAGE_IMMUTABLE;
+	bd.ByteWidth = sizeof(verts);
+	bd.BindFlags = D3D11_BIND_VERTEX_BUFFER;
+	bd.CPUAccessFlags = 0;
+
+	D3D11_SUBRESOURCE_DATA initData = {};
+	initData.pSysMem = verts;
+
+	Microsoft::WRL::ComPtr<ID3D11Buffer> vb;
+	if (FAILED(pDevice->CreateBuffer(&bd, &initData, vb.GetAddressOf())))
+	{
+		return;
+	}
+
+	UINT stride = sizeof(Vertex);
+	UINT offset = 0;
+	pDeviceContext->IASetVertexBuffers(0, 1, vb.GetAddressOf(), &stride, &offset);
+	pDeviceContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+
+	// 2Dç”¨ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ & å…¥åŠ›ãƒ¬ã‚¤ã‚¢ã‚¦ãƒˆ & å®šæ•°ãƒãƒƒãƒ•ã‚¡ã‚’ã‚»ãƒƒãƒˆ
+	Shader_Begin();
+
+	// ç™½ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’ã‚»ãƒƒãƒˆ
+	ID3D11ShaderResourceView* srv = pWhiteTexture.Get();
+	pDeviceContext->PSSetShaderResources(0, 1, &srv);
+
+	// æç”»
+	pDeviceContext->Draw(6, 0);
 }
